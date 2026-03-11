@@ -1,0 +1,267 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Categorias{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4 fade-in-up">
+    <h1 class="text-teal"><i class="bi bi-tags"></i> Minhas Categorias</h1>
+    <div>
+        <button type="button" class="btn btn-primary me-2" data-bs-toggle="modal" data-bs-target="#criarCategoriasModal">
+            <i class="bi bi-magic"></i> Criar Fixas
+        </button>
+        <a href="{% url 'categoria_create' %}" class="btn btn-success">
+            <i class="bi bi-plus-circle"></i> Nova Categoria
+        </a>
+    </div>
+</div>
+
+<!-- Modal para criar categorias fixas -->
+<div class="modal fade" id="criarCategoriasModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-teal text-white">
+                <h5 class="modal-title"><i class="bi bi-magic"></i> Criar Categorias Fixas</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p>Deseja criar as categorias fixas recomendadas para organizar suas finanças?</p>
+                <p class="text-muted small">Serão criadas:</p>
+                <div class="row">
+                    <div class="col-6">
+                        <h6 class="text-teal">💰 Receitas</h6>
+                        <ul class="list-unstyled">
+                            <li><span class="badge bg-success me-2">&nbsp;</span> Salário</li>
+                            <li><span class="badge bg-teal-light me-2">&nbsp;</span> Freelance</li>
+                            <li><span class="badge bg-teal me-2">&nbsp;</span> Investimentos</li>
+                            <li><span class="badge bg-mint me-2">&nbsp;</span> Outros Rendimentos</li>
+                        </ul>
+                    </div>
+                    <div class="col-6">
+                        <h6 class="text-danger">💸 Despesas</h6>
+                        <ul class="list-unstyled">
+                            <li><span class="badge bg-danger me-2">&nbsp;</span> Comida</li>
+                            <li><span class="badge bg-warning me-2">&nbsp;</span> Mercado</li>
+                            <li><span class="badge bg-info me-2">&nbsp;</span> Assinaturas</li>
+                            <li><span class="badge bg-secondary me-2">&nbsp;</span> Casa</li>
+                            <li><span class="badge bg-primary me-2">&nbsp;</span> Transporte</li>
+                            <li><span class="badge bg-teal-light me-2">&nbsp;</span> Saúde</li>
+                            <li><span class="badge bg-teal me-2">&nbsp;</span> Educação</li>
+                            <li><span class="badge bg-mint me-2">&nbsp;</span> Lazer</li>
+                            <li><span class="badge bg-dark me-2">&nbsp;</span> Roupas</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-primary" id="criarCategoriasBtn">
+                    <i class="bi bi-check-circle"></i> Criar Categorias
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Lista de Categorias -->
+<div class="row fade-in-up" style="animation-delay: 0.2s;">
+    {% for categoria in categorias %}
+    <div class="col-md-4 mb-3">
+        <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="rounded-circle me-3" style="width: 40px; height: 40px; background-color: {{ categoria.cor }};"></div>
+                    <div class="flex-grow-1">
+                        <h5 class="card-title mb-0">{{ categoria.nome }}</h5>
+                        <small>
+                            {% if categoria.tipo == 'RECEITA' %}
+                                <span class="badge bg-success">Receita</span>
+                            {% else %}
+                                <span class="badge bg-danger">Despesa</span>
+                            {% endif %}
+                            {% if categoria.fixa %}
+                                <span class="badge bg-teal-light text-white ms-2">Fixa</span>
+                            {% endif %}
+                        </small>
+                    </div>
+                </div>
+                
+                <div class="d-flex justify-content-end">
+                    <a href="{% url 'categoria_update' categoria.pk %}" class="btn btn-sm btn-outline-teal me-2">
+                        <i class="bi bi-pencil"></i> Editar
+                    </a>
+                    <a href="{% url 'categoria_delete' categoria.pk %}" class="btn btn-sm btn-outline-danger">
+                        <i class="bi bi-trash"></i> Excluir
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="card border-0 shadow-sm fade-in-up">
+            <div class="card-body text-center py-5">
+                <i class="bi bi-tags fs-1 text-teal d-block mb-3"></i>
+                <h4 class="text-teal">Nenhuma categoria cadastrada</h4>
+                <p class="text-muted mb-4">Crie categorias para organizar suas transações ou use o botão "Criar Fixas"</p>
+                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#criarCategoriasModal">
+                    <i class="bi bi-magic"></i> Criar Categorias Fixas
+                </button>
+                <a href="{% url 'categoria_create' %}" class="btn btn-outline-teal ms-2">
+                    <i class="bi bi-plus-circle"></i> Criar Manualmente
+                </a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<!-- Estatísticas das Categorias -->
+{% if categorias %}
+<div class="row mt-4 fade-in-up" style="animation-delay: 0.3s;">
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-teal text-white">
+                <h5 class="mb-0"><i class="bi bi-pie-chart"></i> Distribuição por Tipo</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="graficoTipos" style="max-height: 300px;"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-teal text-white">
+                <h5 class="mb-0"><i class="bi bi-info-circle"></i> Resumo</h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-group">
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        Total de Categorias
+                        <span class="badge bg-teal rounded-pill">{{ categorias.count }}</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        Categorias de Receita
+                        <span class="badge bg-success rounded-pill">
+                            {{ categorias|dictsortreversed:"tipo"|length }}
+                        </span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        Categorias de Despesa
+                        <span class="badge bg-danger rounded-pill">
+                            {{ categorias|dictsortreversed:"tipo"|length }}
+                        </span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        Categorias Fixas
+                        <span class="badge bg-teal-light rounded-pill">
+                            {{ categorias|dictsortreversed:"tipo"|length }}
+                        </span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Botão para criar categorias fixas via AJAX
+    const criarBtn = document.getElementById('criarCategoriasBtn');
+    if (criarBtn) {
+        criarBtn.addEventListener('click', function() {
+            const btn = this;
+            btn.innerHTML = '<i class="bi bi-hourglass-split"></i> Criando...';
+            btn.disabled = true;
+            
+            fetch('/api/criar-categorias-fixas/', {
+                method: 'POST',
+                headers: {
+                    'X-CSRFToken': getCookie('csrftoken'),
+                    'Content-Type': 'application/json',
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    const modal = bootstrap.Modal.getInstance(document.getElementById('criarCategoriasModal'));
+                    modal.hide();
+                    alert(data.message);
+                    location.reload();
+                } else {
+                    alert('Erro: ' + data.message);
+                    btn.innerHTML = '<i class="bi bi-check-circle"></i> Criar Categorias';
+                    btn.disabled = false;
+                }
+            })
+            .catch(error => {
+                console.error('Erro:', error);
+                alert('Erro ao criar categorias. Tente novamente.');
+                btn.innerHTML = '<i class="bi bi-check-circle"></i> Criar Categorias';
+                btn.disabled = false;
+            });
+        });
+    }
+    
+    // Função para pegar o cookie CSRF
+    function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== '') {
+            const cookies = document.cookie.split(';');
+            for (let i = 0; i < cookies.length; i++) {
+                const cookie = cookies[i].trim();
+                if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return cookieValue;
+    }
+    
+    {% if categorias %}
+    // Gráfico de distribuição por tipo
+    const ctx = document.getElementById('graficoTipos');
+    if (ctx) {
+        const ctx2d = ctx.getContext('2d');
+        
+        let receitas = 0;
+        let despesas = 0;
+        
+        {% for categoria in categorias %}
+            {% if categoria.tipo == 'RECEITA' %}
+                receitas++;
+            {% else %}
+                despesas++;
+            {% endif %}
+        {% endfor %}
+        
+        new Chart(ctx2d, {
+            type: 'doughnut',
+            data: {
+                labels: ['Receitas', 'Despesas'],
+                datasets: [{
+                    data: [receitas, despesas],
+                    backgroundColor: ['#2ecc71', '#e74c3c'],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    }
+                }
+            }
+        });
+    }
+    {% endif %}
+});
+</script>
+{% endblock %}

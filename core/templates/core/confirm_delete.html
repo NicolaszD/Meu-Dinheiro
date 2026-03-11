@@ -1,0 +1,56 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Confirmar Exclusão{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center fade-in-up">
+    <div class="col-md-6">
+        <div class="card border-danger shadow-sm">
+            <div class="card-header bg-danger text-white">
+                <h4 class="mb-0"><i class="bi bi-exclamation-triangle"></i> Confirmar Exclusão</h4>
+            </div>
+            <div class="card-body text-center py-5">
+                <i class="bi bi-trash3 fs-1 text-danger mb-4"></i>
+                
+                <h4 class="mb-3">Tem certeza que deseja excluir?</h4>
+                
+                <p class="lead mb-4">
+                    {% if tipo == 'transação' %}
+                        <strong>{{ obj.descricao }}</strong> - R$ {{ obj.valor|floatformat:2 }}
+                    {% else %}
+                        <strong>{{ obj.nome }}</strong>
+                    {% endif %}
+                </p>
+                
+                {% if tem_transacoes %}
+                <div class="alert alert-warning">
+                    <i class="bi bi-exclamation-diamond"></i>
+                    Esta categoria possui transações associadas e não pode ser excluída.
+                    Edite ou remova as transações primeiro.
+                </div>
+                {% else %}
+                <div class="alert alert-warning">
+                    <i class="bi bi-info-circle"></i>
+                    Esta ação não poderá ser desfeita!
+                </div>
+                {% endif %}
+                
+                <form method="post" class="mt-4">
+                    {% csrf_token %}
+                    <div class="d-flex justify-content-center gap-3">
+                        <a href="javascript:history.back()" class="btn btn-secondary btn-lg">
+                            <i class="bi bi-x-circle"></i> Cancelar
+                        </a>
+                        {% if not tem_transacoes %}
+                        <button type="submit" class="btn btn-danger btn-lg">
+                            <i class="bi bi-trash"></i> Confirmar Exclusão
+                        </button>
+                        {% endif %}
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,446 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4 fade-in-up">
+    <h1 class="text-teal"><i class="bi bi-speedometer2"></i> Dashboard</h1>
+    <div>
+        <span class="badge bg-teal fs-6 me-2" id="live-clock"></span>
+        <a href="{% url 'transacao_create' %}" class="btn btn-primary">
+            <i class="bi bi-plus-circle"></i> Nova Transação
+        </a>
+    </div>
+</div>
+
+<!-- Cards de Resumo -->
+<div class="row mb-4">
+    <!-- Receitas do Mês -->
+    <div class="col-md-3 mb-3">
+        <div class="card bg-teal text-white h-100 shadow-sm">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="card-title text-white-50">RECEITAS DO MÊS</h6>
+                        <h3 class="mb-0 text-white">R$ {{ receitas_mes|floatformat:2 }}</h3>
+                        <small class="text-white-50">Últimos 30 dias</small>
+                    </div>
+                    <i class="bi bi-arrow-up-circle-fill fs-1 text-white"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Despesas do Mês -->
+    <div class="col-md-3 mb-3">
+        <div class="card bg-danger text-white h-100 shadow-sm">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="card-title text-white-50">DESPESAS DO MÊS</h6>
+                        <h3 class="mb-0 text-white">R$ {{ despesas_mes|floatformat:2 }}</h3>
+                        <small class="text-white-50">Últimos 30 dias</small>
+                    </div>
+                    <i class="bi bi-arrow-down-circle-fill fs-1 text-white"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Saldo do Mês -->
+    <div class="col-md-3 mb-3">
+        <div class="card bg-teal-light text-white h-100 shadow-sm">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="card-title text-white-50">SALDO DO MÊS</h6>
+                        <h3 class="mb-0 text-white">R$ {{ saldo_mes|floatformat:2 }}</h3>
+                        <small class="text-white-50">Receitas - Despesas</small>
+                    </div>
+                    <i class="bi bi-cash-stack fs-1 text-white"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Patrimônio Total -->
+    <div class="col-md-3 mb-3">
+        <div class="card bg-emerald text-white h-100 shadow-sm">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="card-title text-white-50">PATRIMÔNIO TOTAL</h6>
+                        <h3 class="mb-0 text-white">R$ {{ patrimonio_total|floatformat:2 }}</h3>
+                        <small class="text-white-50">Acumulado histórico</small>
+                    </div>
+                    <i class="bi bi-piggy-bank fs-1 text-white"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Gráfico de Evolução do Patrimônio -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card border-0 shadow-sm fade-in-up">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-graph-up"></i> Evolução do Patrimônio (Últimos 6 meses)</h5>
+            </div>
+            <div class="card-body">
+                <div style="height: 350px;">
+                    <canvas id="graficoPatrimonio"></canvas>
+                </div>
+                
+                <!-- Resumo do Patrimônio -->
+                <div class="row mt-4">
+                    <div class="col-md-4">
+                        <div class="card bg-teal-light text-white">
+                            <div class="card-body text-center py-3">
+                                <small>Patrimônio Início do Período</small>
+                                <h4 class="mb-0">R$ {{ patrimonio_atual|floatformat:2 }}</h4
+                                <small>{{ mes_inicial_label }}</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card bg-teal text-white">
+                            <div class="card-body text-center py-3">
+                                <small>Patrimônio Atual</small>
+                                <h4 class="mb-0">R$ {{ patrimonio_atual|floatformat:2 }}</h4>
+                                <small>{{ mes_final_label }}</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card bg-emerald text-white">
+                            <div class="card-body text-center py-3">
+                                <small>Variação no Período</small>
+                                <h4 class="mb-0">
+                                    {% if variacao >= 0 %}
+                                        <i class="bi bi-arrow-up"></i> + R$ {{ variacao|floatformat:2 }}
+                                    {% else %}
+                                        <i class="bi bi-arrow-down"></i> R$ {{ variacao|floatformat:2 }}
+                                    {% endif %}
+                                </h4>
+                                <small>Últimos 6 meses</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Gráfico de Despesas por Categoria -->
+    <div class="col-md-6 mb-4">
+        <div class="card border-0 shadow-sm h-100 fade-in-up">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-pie-chart"></i> Despesas por Categoria (Mês)</h5>
+            </div>
+            <div class="card-body">
+                <div style="height: 300px;">
+                    <canvas id="graficoDespesas"></canvas>
+                </div>
+                
+                <!-- Lista de despesas em texto -->
+                {% if despesas_categoria %}
+                    <div class="mt-3">
+                        {% for item in despesas_categoria %}
+                            <div class="d-flex justify-content-between align-items-center mb-2 p-2 bg-light rounded">
+                                <span>
+                                    <span class="badge me-2" style="background-color: {{ item.categoria__cor }}; width: 20px; height: 20px;">&nbsp;</span>
+                                    <span class="fw-bold">{{ item.categoria__nome }}</span>
+                                </span>
+                                <span class="fw-bold text-danger">R$ {{ item.total|floatformat:2 }}</span>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="text-center text-muted py-5">
+                        <i class="bi bi-pie-chart fs-1" style="color: #008080;"></i>
+                        <p class="mt-3">Nenhuma despesa no mês</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <!-- Top 5 Despesas -->
+    <div class="col-md-6 mb-4">
+        <div class="card border-0 shadow-sm h-100 fade-in-up">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="bi bi-trophy"></i> Top 5 Despesas do Mês</h5>
+                <a href="{% url 'transacao_list' %}?tipo=DESPESA" class="btn btn-sm btn-outline-teal">Ver todas</a>
+            </div>
+            <div class="card-body">
+                {% if top_despesas %}
+                    <div class="list-group">
+                        {% for item in top_despesas %}
+                        <div class="list-group-item d-flex justify-content-between align-items-center border-0 bg-light mb-2 rounded">
+                            <div>
+                                <span class="badge me-2" style="background-color: {{ item.categoria__cor }}; width: 15px; height: 15px;">&nbsp;</span>
+                                <span class="fw-bold">{{ item.categoria__nome }}</span>
+                            </div>
+                            <span class="badge bg-danger rounded-pill fs-6 px-3 py-2">R$ {{ item.total|floatformat:2 }}</span>
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="text-center text-muted py-4">
+                        <i class="bi bi-emoji-frown fs-1" style="color: #008080;"></i>
+                        <p class="mt-3">Nenhuma despesa no mês</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Últimas Transações -->
+    <div class="col-md-12 mb-4">
+        <div class="card border-0 shadow-sm fade-in-up">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="bi bi-clock-history"></i> Últimas Transações</h5>
+                <a href="{% url 'transacao_list' %}" class="btn btn-sm btn-outline-teal">Ver todas</a>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Data</th>
+                                <th>Descrição</th>
+                                <th>Categoria</th>
+                                <th>Valor</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for t in transacoes_recentes %}
+                            <tr>
+                                <td>{{ t.data|date:"d/m/Y" }}</td>
+                                <td>{{ t.descricao|truncatechars:30 }}</td>
+                                <td>
+                                    <span class="badge" style="background-color: {{ t.categoria.cor }}">
+                                        {{ t.categoria.nome }}
+                                    </span>
+                                </td>
+                                <td class="{% if t.categoria.tipo == 'RECEITA' %}text-success{% else %}text-danger{% endif %} fw-bold">
+                                    {% if t.categoria.tipo == 'RECEITA' %}
+                                        + R$ {{ t.valor|floatformat:2 }}
+                                    {% else %}
+                                        - R$ {{ t.valor|floatformat:2 }}
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="4" class="text-center text-muted py-4">
+                                    <i class="bi bi-inbox fs-1 d-block mb-3" style="color: #008080;"></i>
+                                    Nenhuma transação encontrada
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Gráfico de Evolução do Patrimônio
+document.addEventListener('DOMContentLoaded', function() {
+    const ctxPatrimonio = document.getElementById('graficoPatrimonio');
+    if (ctxPatrimonio) {
+        const ctx = ctxPatrimonio.getContext('2d');
+        
+        const meses = [
+            {% for item in patrimonio_meses %}
+                '{{ item.mes }}',
+            {% endfor %}
+        ];
+        
+        const valoresPatrimonio = [
+            {% for item in patrimonio_meses %}
+                {{ item.valor|floatformat:2 }},
+            {% endfor %}
+        ];
+        
+        console.log('📊 DADOS DO GRÁFICO - PATRIMÔNIO ACUMULADO:');
+        for (let i = 0; i < meses.length; i++) {
+            console.log(`${meses[i]}: R$ ${valoresPatrimonio[i].toFixed(2)}`);
+        }
+        console.log(`Patrimônio Inicial: R$ ${valoresPatrimonio[0].toFixed(2)}`);
+        console.log(`Patrimônio Final: R$ ${valoresPatrimonio[valoresPatrimonio.length-1].toFixed(2)}`);
+        console.log(`Patrimônio Total (card): R$ {{ patrimonio_total|floatformat:2 }}`);
+        
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: meses,
+                datasets: [
+                    {
+                        label: 'Patrimônio Acumulado (R$)',
+                        data: valoresPatrimonio,
+                        borderColor: '#008080',
+                        backgroundColor: 'rgba(0, 128, 128, 0.1)',
+                        borderWidth: 4,
+                        tension: 0.4,
+                        fill: true,
+                        pointBackgroundColor: '#008080',
+                        pointBorderColor: '#ffffff',
+                        pointBorderWidth: 2,
+                        pointRadius: 6,
+                        pointHoverRadius: 10
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return 'Patrimônio: R$ ' + context.raw.toFixed(2);
+                            }
+                        },
+                        backgroundColor: '#008080',
+                        titleColor: 'white',
+                        bodyColor: 'white'
+                    },
+                    legend: {
+                        display: true,
+                        position: 'top',
+                        labels: {
+                            color: '#008080',
+                            font: {
+                                size: 12,
+                                weight: 'bold'
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            color: 'rgba(0, 128, 128, 0.1)'
+                        },
+                        ticks: {
+                            callback: function(value) {
+                                return 'R$ ' + value.toFixed(2);
+                            },
+                            color: '#008080'
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        },
+                        ticks: {
+                            color: '#008080',
+                            maxRotation: 45,
+                            minRotation: 45
+                        }
+                    }
+                }
+            }
+        });
+    }
+    
+    // Gráfico de Despesas por Categoria
+    const ctxDespesas = document.getElementById('graficoDespesas');
+    if (ctxDespesas) {
+        const ctx = ctxDespesas.getContext('2d');
+        
+        const categorias = [
+            {% for item in despesas_categoria %}
+                '{{ item.categoria__nome }}',
+            {% endfor %}
+        ];
+        
+        const valores = [
+            {% for item in despesas_categoria %}
+                {{ item.total|floatformat:2 }},
+            {% endfor %}
+        ];
+        
+        const cores = [
+            {% for item in despesas_categoria %}
+                '{{ item.categoria__cor }}',
+            {% endfor %}
+        ];
+        
+        if (categorias.length > 0) {
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: categorias,
+                    datasets: [{
+                        data: valores,
+                        backgroundColor: cores,
+                        borderWidth: 2,
+                        borderColor: '#ffffff',
+                        hoverOffset: 10
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                color: '#008080',
+                                font: {
+                                    size: 12,
+                                    weight: 'bold'
+                                }
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.label || '';
+                                    let value = context.raw || 0;
+                                    let total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                    let percentage = total > 0 ? ((value / total) * 100).toFixed(1) : 0;
+                                    return `${label}: R$ ${value.toFixed(2)} (${percentage}%)`;
+                                }
+                            }
+                        }
+                    },
+                    cutout: '60%'
+                }
+            });
+        } else {
+            ctxDespesas.parentNode.innerHTML = '<div class="text-center text-muted py-4"><i class="bi bi-pie-chart fs-1" style="color: #008080;"></i><p class="mt-3">Nenhuma despesa no mês</p></div>';
+        }
+    }
+});
+
+// Função para atualizar relógio
+function updateClock() {
+    const clockElement = document.getElementById('live-clock');
+    if (clockElement) {
+        const now = new Date();
+        const timeString = now.toLocaleTimeString('pt-BR');
+        const dateString = now.toLocaleDateString('pt-BR');
+        clockElement.innerHTML = `<i class="bi bi-calendar"></i> ${dateString} | <i class="bi bi-clock"></i> ${timeString}`;
+    }
+}
+
+// Atualizar relógio a cada segundo
+setInterval(updateClock, 1000);
+updateClock();
+</script>
+{% endblock %}

@@ -1,0 +1,177 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Transações{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4 fade-in-up">
+    <h1 class="text-teal"><i class="bi bi-list-ul"></i> Minhas Transações</h1>
+    <a href="{% url 'transacao_create' %}" class="btn btn-primary">
+        <i class="bi bi-plus-circle"></i> Nova Transação
+    </a>
+</div>
+
+<!-- Cards de Resumo -->
+<div class="row mb-4 fade-in-up" style="animation-delay: 0.1s;">
+    <div class="col-md-4">
+        <div class="card bg-success text-white">
+            <div class="card-body">
+                <h6>Total Receitas</h6>
+                <h4>R$ {{ total_receitas|floatformat:2 }}</h4>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card bg-danger text-white">
+            <div class="card-body">
+                <h6>Total Despesas</h6>
+                <h4>R$ {{ total_despesas|floatformat:2 }}</h4>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card bg-teal text-white">
+            <div class="card-body">
+                <h6>Saldo Total</h6>
+                <h4>R$ {{ saldo|floatformat:2 }}</h4>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Filtros -->
+<div class="card mb-4 fade-in-up" style="animation-delay: 0.2s;">
+    <div class="card-header bg-teal-light text-white">
+        <h5 class="mb-0"><i class="bi bi-funnel"></i> Filtros</h5>
+    </div>
+    <div class="card-body">
+        <form method="get" class="row g-3">
+            <div class="col-md-3">
+                <label for="tipo" class="form-label">Tipo</label>
+                <select name="tipo" id="tipo" class="form-select">
+                    <option value="">Todos</option>
+                    <option value="RECEITA" {% if filtro_tipo == 'RECEITA' %}selected{% endif %}>Receitas</option>
+                    <option value="DESPESA" {% if filtro_tipo == 'DESPESA' %}selected{% endif %}>Despesas</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label for="categoria" class="form-label">Categoria</label>
+                <select name="categoria" id="categoria" class="form-select">
+                    <option value="">Todas</option>
+                    {% for categoria in categorias %}
+                        <option value="{{ categoria.id }}" {% if filtro_categoria == categoria.id|stringformat:"s" %}selected{% endif %}>
+                            {{ categoria.nome }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label for="status" class="form-label">Status</label>
+                <select name="status" id="status" class="form-select">
+                    <option value="">Todos</option>
+                    <option value="PAGO" {% if filtro_status == 'PAGO' %}selected{% endif %}>Pago</option>
+                    <option value="PENDENTE" {% if filtro_status == 'PENDENTE' %}selected{% endif %}>Pendente</option>
+                    <option value="CANCELADO" {% if filtro_status == 'CANCELADO' %}selected{% endif %}>Cancelado</option>
+                </select>
+            </div>
+            <div class="col-md-3 d-flex align-items-end">
+                <button type="submit" class="btn btn-primary me-2">
+                    <i class="bi bi-search"></i> Filtrar
+                </button>
+                <a href="{% url 'transacao_list' %}" class="btn btn-outline-secondary">
+                    <i class="bi bi-eraser"></i> Limpar
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Lista de Transações -->
+<div class="card fade-in-up" style="animation-delay: 0.3s;">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">Todas as Transações</h5>
+        <span class="badge bg-teal">{{ transacoes.count }} transações</span>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Data</th>
+                        <th>Descrição</th>
+                        <th>Categoria</th>
+                        <th>Forma Pagamento</th>
+                        <th>Status</th>
+                        <th>Valor</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for transacao in transacoes %}
+                    <tr class="fade-in-up" style="animation-delay: {{ forloop.counter|add:3|divisibleby:10 }}s;">
+                        <td>{{ transacao.data|date:"d/m/Y" }}</td>
+                        <td>{{ transacao.descricao }}</td>
+                        <td>
+                            <span class="badge" style="background-color: {{ transacao.categoria.cor }}">
+                                {{ transacao.categoria.nome }}
+                            </span>
+                        </td>
+                        <td>
+                            {% if transacao.forma_pagamento == 'DINHEIRO' %}
+                                <i class="bi bi-cash"></i> Dinheiro
+                            {% elif transacao.forma_pagamento == 'CARTAO_CREDITO' %}
+                                <i class="bi bi-credit-card"></i> Crédito
+                            {% elif transacao.forma_pagamento == 'CARTAO_DEBITO' %}
+                                <i class="bi bi-credit-card-2-front"></i> Débito
+                            {% elif transacao.forma_pagamento == 'PIX' %}
+                                <i class="bi bi-qr-code"></i> PIX
+                            {% elif transacao.forma_pagamento == 'TRANSFERENCIA' %}
+                                <i class="bi bi-bank"></i> Transferência
+                            {% else %}
+                                {{ transacao.forma_pagamento }}
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if transacao.status == 'PAGO' %}
+                                <span class="badge bg-success">Pago</span>
+                            {% elif transacao.status == 'PENDENTE' %}
+                                <span class="badge bg-warning text-dark">Pendente</span>
+                            {% elif transacao.status == 'CANCELADO' %}
+                                <span class="badge bg-danger">Cancelado</span>
+                            {% endif %}
+                        </td>
+                        <td class="{% if transacao.categoria.tipo == 'RECEITA' %}text-success{% else %}text-danger{% endif %} fw-bold">
+                            {% if transacao.categoria.tipo == 'RECEITA' %}
+                                + R$ {{ transacao.valor|floatformat:2 }}
+                            {% else %}
+                                - R$ {{ transacao.valor|floatformat:2 }}
+                            {% endif %}
+                        </td>
+                        <td>
+                            <div class="btn-group" role="group">
+                                <a href="{% url 'transacao_update' transacao.pk %}" class="btn btn-sm btn-outline-teal" title="Editar">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                <a href="{% url 'transacao_delete' transacao.pk %}" class="btn btn-sm btn-outline-danger" title="Excluir">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="7" class="text-center py-4">
+                            <i class="bi bi-inbox fs-1 d-block text-muted mb-3"></i>
+                            <h5 class="text-muted">Nenhuma transação encontrada</h5>
+                            <a href="{% url 'transacao_create' %}" class="btn btn-primary mt-2">
+                                <i class="bi bi-plus-circle"></i> Cadastrar primeira transação
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

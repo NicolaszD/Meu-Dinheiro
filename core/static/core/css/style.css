@@ -1,0 +1,722 @@
+/* ========================================
+   MeuDinheiro - Estilos Personalizados
+   Cores: Verde Petróleo (#008080) como primária
+   ======================================== */
+
+/* ========== VARIÁVEIS ========== */
+:root {
+    --teal: #008080;        /* Verde petróleo / Teal - COR PRIMÁRIA */
+    --teal-dark: #006666;   /* Teal escuro */
+    --teal-light: #20B2AA;  /* Verde menta / Light Teal - COR SECUNDÁRIA */
+    --emerald: #50C878;      /* Verde esmeralda - COR DE DESTAQUE */
+    --emerald-dark: #2E8B57; /* Esmeralda escuro */
+    --mint: #98FF98;         /* Verde menta claro - COR DE ÍCONES */
+    
+    --success: #2ecc71;
+    --success-dark: #27ae60;
+    --danger: #e74c3c;
+    --danger-dark: #c0392b;
+    --warning: #f39c12;
+    --warning-dark: #e67e22;
+    --dark: #2c3e50;
+    --light: #f0f7f4;
+    --white: #ffffff;
+    --gray: #95a5a6;
+}
+
+/* ========== RESET E ESTILOS GERAIS ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--light);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--dark);
+}
+
+main {
+    flex: 1;
+}
+
+/* ========== TIPOGRAFIA ========== */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--teal-dark);
+    font-weight: 600;
+}
+
+h1 {
+    font-size: 2.2rem;
+    margin-bottom: 1.5rem;
+}
+
+h1 i, h2 i, h3 i {
+    margin-right: 0.5rem;
+    color: var(--teal);
+}
+
+/* ========== NAVBAR ========== */
+.navbar {
+    background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%) !important;
+    box-shadow: 0 4px 20px rgba(0, 128, 128, 0.4);
+    padding: 1rem 0;
+    margin-bottom: 2rem;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.8rem;
+    color: var(--white) !important;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s;
+}
+
+.navbar-brand:hover {
+    transform: scale(1.05);
+    color: var(--mint) !important;
+}
+
+.navbar-nav .nav-link {
+    font-weight: 500;
+    color: var(--white) !important;
+    border-radius: 25px;
+    margin: 0 0.2rem;
+    padding: 0.6rem 1.5rem !important;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.navbar-nav .nav-link::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.2);
+    transition: all 0.3s;
+    z-index: -1;
+    border-radius: 25px;
+}
+
+.navbar-nav .nav-link:hover::before {
+    width: 100%;
+}
+
+.navbar-nav .nav-link:hover {
+    transform: translateY(-2px);
+}
+
+.navbar-nav .nav-link.active {
+    background-color: var(--emerald) !important;
+    font-weight: 600;
+    box-shadow: 0 4px 10px rgba(80, 200, 120, 0.4);
+}
+
+/* Dropdown menu */
+.dropdown-menu {
+    border: 2px solid var(--teal) !important;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 128, 128, 0.2);
+    padding: 0.5rem;
+}
+
+.dropdown-item {
+    border-radius: 10px;
+    padding: 0.5rem 1rem;
+    transition: all 0.3s;
+    color: var(--dark);
+}
+
+.dropdown-item:hover {
+    background: linear-gradient(135deg, var(--teal-light) 0%, var(--teal) 100%) !important;
+    color: var(--white) !important;
+    transform: translateX(5px);
+}
+
+.dropdown-item.text-danger:hover {
+    background: linear-gradient(135deg, var(--danger) 0%, var(--danger-dark) 100%) !important;
+    color: var(--white) !important;
+}
+
+.dropdown-divider {
+    border-color: var(--teal) !important;
+    opacity: 0.3;
+}
+
+/* ========== CARDS ========== */
+.card {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 128, 128, 0.1);
+    transition: all 0.3s;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+    background: var(--white);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 128, 128, 0.2);
+}
+
+.card-header {
+    background: linear-gradient(135deg, var(--teal-light) 0%, var(--teal) 100%);
+    color: var(--white);
+    font-weight: 600;
+    padding: 1rem 1.5rem;
+    border-bottom: none;
+}
+
+.card-header h5, .card-header .h5 {
+    color: var(--white);
+    margin: 0;
+}
+
+.card-header i {
+    margin-right: 0.5rem;
+}
+
+.card-body {
+    padding: 1.5rem;
+    position: relative;
+    z-index: 1;
+}
+
+/* Cards coloridos do dashboard */
+.card.bg-teal,
+.card.bg-teal-light,
+.card.bg-emerald,
+.card.bg-success,
+.card.bg-danger,
+.card.bg-warning,
+.card.bg-info {
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+}
+
+.card.bg-teal {
+    background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%) !important;
+}
+
+.card.bg-teal-light {
+    background: linear-gradient(135deg, var(--teal-light) 0%, var(--teal) 100%) !important;
+}
+
+.card.bg-emerald {
+    background: linear-gradient(135deg, var(--emerald) 0%, var(--emerald-dark) 100%) !important;
+}
+
+.card.bg-success {
+    background: linear-gradient(135deg, var(--success) 0%, var(--success-dark) 100%) !important;
+}
+
+.card.bg-danger {
+    background: linear-gradient(135deg, var(--danger) 0%, var(--danger-dark) 100%) !important;
+}
+
+.card.bg-warning {
+    background: linear-gradient(135deg, var(--warning) 0%, var(--warning-dark) 100%) !important;
+}
+
+.card.bg-info {
+    background: linear-gradient(135deg, var(--teal-light) 0%, var(--teal) 100%) !important;
+}
+
+/* Efeito de brilho nos cards coloridos */
+.card.bg-teal::before,
+.card.bg-teal-light::before,
+.card.bg-emerald::before,
+.card.bg-success::before,
+.card.bg-danger::before,
+.card.bg-warning::before,
+.card.bg-info::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: rgba(255, 255, 255, 0.1);
+    transform: rotate(45deg);
+    transition: all 0.3s;
+    z-index: 0;
+}
+
+.card.bg-teal:hover::before,
+.card.bg-teal-light:hover::before,
+.card.bg-emerald:hover::before,
+.card.bg-success:hover::before,
+.card.bg-danger:hover::before,
+.card.bg-warning:hover::before,
+.card.bg-info:hover::before {
+    transform: rotate(45deg) translate(10%, 10%);
+}
+
+.card .card-title {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.5rem;
+}
+
+.card h3 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+}
+
+/* Texto branco com opacidade */
+.text-white-50 {
+    color: rgba(255, 255, 255, 0.7) !important;
+}
+
+/* Ícones nos cards */
+.card .bi {
+    filter: drop-shadow(2px 4px 6px rgba(0, 0, 0, 0.2));
+    transition: all 0.3s;
+}
+
+.card:hover .bi {
+    transform: scale(1.1);
+}
+
+/* ========== BOTÕES ========== */
+.btn {
+    border-radius: 25px;
+    padding: 0.6rem 1.8rem;
+    font-weight: 600;
+    transition: all 0.3s;
+    border: none;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.btn::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.1);
+    z-index: -2;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.2);
+    transition: all 0.3s;
+    z-index: -1;
+}
+
+.btn:hover::before {
+    width: 100%;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+/* Botão primário */
+.btn-primary {
+    background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, var(--teal-dark) 0%, var(--teal) 100%);
+    box-shadow: 0 5px 15px rgba(0, 128, 128, 0.4);
+}
+
+/* Botão de sucesso */
+.btn-success {
+    background: linear-gradient(135deg, var(--emerald) 0%, var(--teal-light) 100%);
+}
+
+.btn-success:hover {
+    background: linear-gradient(135deg, var(--teal-light) 0%, var(--emerald) 100%);
+    box-shadow: 0 5px 15px rgba(80, 200, 120, 0.4);
+}
+
+/* Botão outline teal */
+.btn-outline-teal {
+    color: var(--teal);
+    border: 2px solid var(--teal);
+    background: transparent;
+}
+
+.btn-outline-teal:hover {
+    background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
+    color: var(--white);
+    border-color: transparent;
+}
+
+/* Botão danger */
+.btn-danger {
+    background: linear-gradient(135deg, var(--danger) 0%, var(--danger-dark) 100%);
+}
+
+.btn-danger:hover {
+    background: linear-gradient(135deg, var(--danger-dark) 0%, var(--danger) 100%);
+    box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+}
+
+/* Botão warning */
+.btn-warning {
+    background: linear-gradient(135deg, var(--warning) 0%, var(--warning-dark) 100%);
+    color: var(--white);
+}
+
+.btn-warning:hover {
+    background: linear-gradient(135deg, var(--warning-dark) 0%, var(--warning) 100%);
+    color: var(--white);
+}
+
+/* Botão outline secondary */
+.btn-outline-secondary {
+    color: var(--teal);
+    border: 2px solid var(--teal-light);
+    background: transparent;
+}
+
+.btn-outline-secondary:hover {
+    background: var(--teal-light);
+    color: var(--white);
+    border-color: var(--teal-light);
+}
+
+/* ========== TABELAS ========== */
+.table {
+    margin-bottom: 0;
+}
+
+.table thead th {
+    border-top: none;
+    border-bottom: 2px solid var(--teal-light);
+    color: var(--teal-dark);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+}
+
+.table tbody tr {
+    transition: all 0.3s;
+}
+
+.table tbody tr:hover {
+    background-color: rgba(32, 178, 170, 0.1);
+}
+
+.table td {
+    vertical-align: middle;
+    padding: 1rem 0.5rem;
+}
+
+/* Cores nas células de valor */
+.table td.text-success {
+    color: var(--success-dark) !important;
+    font-weight: 600;
+}
+
+.table td.text-danger {
+    color: var(--danger-dark) !important;
+    font-weight: 600;
+}
+
+/* ========== BADGES ========== */
+.badge {
+    padding: 0.5em 1.2em;
+    font-weight: 500;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    color: var(--white);
+}
+
+.badge.bg-teal {
+    background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
+}
+
+.badge.bg-teal-light {
+    background: linear-gradient(135deg, var(--teal-light) 0%, var(--teal) 100%);
+}
+
+.badge.bg-emerald {
+    background: linear-gradient(135deg, var(--emerald) 0%, var(--teal-light) 100%);
+}
+
+.badge.bg-success {
+    background: linear-gradient(135deg, var(--success) 0%, var(--success-dark) 100%);
+}
+
+.badge.bg-danger {
+    background: linear-gradient(135deg, var(--danger) 0%, var(--danger-dark) 100%);
+}
+
+.badge.bg-warning {
+    background: linear-gradient(135deg, var(--warning) 0%, var(--warning-dark) 100%);
+}
+
+.badge.bg-info {
+    background: linear-gradient(135deg, var(--teal-light) 0%, var(--teal) 100%);
+}
+
+/* ========== ALERTAS ========== */
+.alert {
+    border-radius: 10px;
+    border-left: 5px solid var(--teal);
+    padding: 1rem 1.5rem;
+}
+
+.alert-success {
+    background-color: rgba(46, 204, 113, 0.1);
+    color: var(--success-dark);
+    border-left-color: var(--success);
+}
+
+.alert-danger {
+    background-color: rgba(231, 76, 60, 0.1);
+    color: var(--danger-dark);
+    border-left-color: var(--danger);
+}
+
+.alert-warning {
+    background-color: rgba(243, 156, 18, 0.1);
+    color: var(--warning-dark);
+    border-left-color: var(--warning);
+}
+
+.alert-info {
+    background-color: rgba(0, 128, 128, 0.1);
+    color: var(--teal-dark);
+    border-left-color: var(--teal);
+}
+
+/* ========== GRÁFICOS ========== */
+.chart-container {
+    background: var(--white);
+    border-radius: 15px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 15px rgba(0, 128, 128, 0.1);
+    margin-bottom: 1.5rem;
+}
+
+canvas {
+    max-height: 400px;
+    width: 100% !important;
+}
+
+/* ========== FORMULÁRIOS ========== */
+.form-control, .form-select {
+    border-radius: 10px;
+    border: 2px solid rgba(0, 128, 128, 0.2);
+    padding: 0.6rem 1rem;
+    transition: all 0.3s;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 0.2rem rgba(0, 128, 128, 0.25);
+}
+
+.form-label {
+    color: var(--teal-dark);
+    font-weight: 500;
+    margin-bottom: 0.3rem;
+}
+
+/* ========== PROGRESS BARS ========== */
+.progress {
+    background-color: rgba(0, 128, 128, 0.1);
+    border-radius: 10px;
+    overflow: hidden;
+    height: 10px;
+}
+
+.progress-bar {
+    background: linear-gradient(135deg, var(--teal) 0%, var(--teal-light) 100%);
+}
+
+.progress-bar.bg-teal {
+    background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
+}
+
+.progress-bar.bg-teal-light {
+    background: linear-gradient(135deg, var(--teal-light) 0%, var(--teal) 100%);
+}
+
+.progress-bar.bg-emerald {
+    background: linear-gradient(135deg, var(--emerald) 0%, var(--teal-light) 100%);
+}
+
+.progress-bar.bg-success {
+    background: linear-gradient(135deg, var(--success) 0%, var(--success-dark) 100%);
+}
+
+/* ========== LISTAS ========== */
+.list-group-item {
+    border: none;
+    border-radius: 10px !important;
+    margin-bottom: 0.5rem;
+    background-color: var(--light);
+    transition: all 0.3s;
+}
+
+.list-group-item:hover {
+    background: linear-gradient(135deg, var(--teal-light) 0%, var(--teal) 100%);
+    color: var(--white);
+    transform: translateX(5px);
+}
+
+.list-group-item:hover .badge {
+    background: var(--white) !important;
+    color: var(--teal) !important;
+}
+
+/* ========== FOOTER ========== */
+footer {
+    background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
+    color: var(--white);
+    padding: 1.5rem 0;
+    margin-top: auto;
+}
+
+footer p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+footer i {
+    margin-right: 0.3rem;
+}
+
+/* ========== UTILITÁRIOS DE COR ========== */
+/* Backgrounds */
+.bg-teal { background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%) !important; }
+.bg-teal-dark { background: var(--teal-dark) !important; }
+.bg-teal-light { background: linear-gradient(135deg, var(--teal-light) 0%, var(--teal) 100%) !important; }
+.bg-emerald { background: linear-gradient(135deg, var(--emerald) 0%, var(--emerald-dark) 100%) !important; }
+.bg-mint { background: var(--mint) !important; }
+
+/* Textos */
+.text-teal { color: var(--teal) !important; }
+.text-teal-dark { color: var(--teal-dark) !important; }
+.text-teal-light { color: var(--teal-light) !important; }
+.text-emerald { color: var(--emerald) !important; }
+
+/* Bordas */
+.border-teal { border-color: var(--teal) !important; }
+.border-teal-light { border-color: var(--teal-light) !important; }
+
+/* ========== ANIMAÇÕES ========== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in-up {
+    animation: fadeInUp 0.5s ease-out;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.pulse {
+    animation: pulse 2s infinite;
+}
+
+/* Loading Spinner */
+.spinner-teal {
+    border: 3px solid var(--mint);
+    border-top: 3px solid var(--teal);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ========== RESPONSIVIDADE ========== */
+@media (max-width: 992px) {
+    .navbar-nav .nav-link {
+        padding: 0.5rem 1rem !important;
+        margin: 0.2rem 0;
+    }
+    
+    h1 {
+        font-size: 1.8rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar-brand {
+        font-size: 1.4rem;
+    }
+    
+    .card {
+        margin-bottom: 1rem;
+    }
+    
+    .card h3 {
+        font-size: 1.4rem;
+    }
+    
+    .table td, .table th {
+        font-size: 0.85rem;
+        padding: 0.5rem 0.25rem;
+    }
+    
+    .btn {
+        padding: 0.5rem 1.2rem;
+        font-size: 0.9rem;
+    }
+    
+    h1 {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .card-body {
+        padding: 1rem;
+    }
+    
+    .card .bi {
+        font-size: 1.5rem !important;
+    }
+    
+    .card h3 {
+        font-size: 1.2rem;
+    }
+    
+    .card .card-title {
+        font-size: 0.8rem;
+    }
+}
